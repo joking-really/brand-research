@@ -1,0 +1,2 @@
+product_name,category,price,compare_price,discount_percentage,stock_status,product_url,image_url,description,variants,reviews_count,rating
+"Note: Product scraping requires JavaScript rendering","Fashion","0","0","0","Not Found","https://pk.lamaretail.com","Not Found","LaMaRetail uses Shopify with dynamic product loading. Full product scrape requires browser automation or Shopify API access.","N/A","0","0"

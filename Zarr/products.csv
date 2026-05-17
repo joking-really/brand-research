@@ -1,0 +1,2 @@
+product_name,category,price,compare_price,discount_percentage,stock_status,product_url,image_url,description,variants,reviews_count,rating
+"Note: Product scraping requires JavaScript rendering","Fashion","0","0","0","Not Found","https://zarr.com.pk","Not Found","Zarr website requires JavaScript rendering for product data. Full product scrape requires browser automation or API access.","N/A","0","0"

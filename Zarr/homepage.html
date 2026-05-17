@@ -1,0 +1,500 @@
+
+
+<!doctype html>
+<html class="no-js" lang="en" dir="ltr">
+  <head>
+
+
+
+
+    <script>
+      // Hide preloader as soon as the document becomes interactive
+      (function() {
+        var hidden = false;
+        function hide() {
+          if (hidden) return;
+          hidden = true;
+          document.documentElement.classList.add('preloader-hidden');
+        }
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+          hide();
+        } else {
+          document.addEventListener('readystatechange', function() {
+            if (document.readyState === 'interactive') hide();
+          });
+          window.addEventListener('load', hide);
+        }
+        // Safety fallback
+        setTimeout(hide, 2500);
+      })();
+    </script>
+  <!-- ZARR: Capture UTMs into localStorage (survives JazzCash redirect) -->
+  <script>
+  (function(){
+    var p=new URLSearchParams(window.location.search);
+    var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+    var has=keys.some(function(k){return p.get(k);});
+    if(has){
+      var d={captured_at:Date.now()};
+      keys.forEach(function(k){d[k]=p.get(k)||'';});
+      localStorage.setItem('zarr_utms',JSON.stringify(d));
+    }
+    var ex=localStorage.getItem('zarr_utms');
+    if(ex){
+      var obj=JSON.parse(ex);
+      if(Date.now()-obj.captured_at>30*24*60*60*1000) localStorage.removeItem('zarr_utms');
+    }
+  })();
+  </script>
+
+  <!-- Elevate - 2026-03-26T07:28:10.292Z -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://zarr.com.pk/">
+
+    <!-- ============================================================
+         PRECONNECT - Critical origins only
+    ============================================================= -->
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://connect.facebook.net">
+    <link rel="dns-prefetch" href="https://www.clarity.ms">
+    <link rel="dns-prefetch" href="https://analytics.tiktok.com">
+
+    <!-- ============================================================
+         CRITICAL PRELOAD - Fonts & Main Hero Image (Mobile-First)
+         Preloading the exact font file avoids FOIT and layout shift.
+    ============================================================= -->
+    <link rel="preload" href="https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrJJfecg.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/dmsans/v14/rP2Fp2uwqOBy7M_f_08TchFeKVAtYFq6ZIk.woff2" as="font" type="font/woff2" crossorigin>
+
+
+    <!-- ============================================================
+         404 AUTO-REDIRECT
+    ============================================================= --><!-- ============================================================
+         FIXED: Removed broken preloads for 'home-banner' and 'custom-hero-carousel'
+         which don't exist in this site. Removed wasteful preloads reduces LCP contention.
+    ============================================================= -->
+
+
+    <!-- ============================================================
+         LCP PRELOAD — Product pages (featured product image)
+    ============================================================= --><!-- ============================================================
+         LCP PRELOAD — Collection pages (banner image)
+    ============================================================= --><!-- ============================================================
+         LCP PRELOAD — Article/Blog pages (featured image)
+    ============================================================= --><!-- ============================================================
+         FONTS - Async only, no redundant preload
+         FIX: Removed duplicate <link rel="preload"> for Google Fonts.
+         The media="print" async trick is sufficient — preloading a
+         stylesheet AND loading it creates two requests for the same resource.
+    ============================================================= -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=optional" media="print" onload="this.media='all';this.onload=null">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=optional">
+    </noscript>
+
+    <!-- ============================================================
+         ANALYTICS - All third-party scripts deferred on interaction
+         FIX: Microsoft Clarity moved inside _loadAnalytics() — was
+         synchronous in <head> causing render-blocking.
+         GA4 still loaded by Shopify native channel (do NOT add manually).
+         gtag() stub defined so gtag_report_conversion() works at any time.
+    ============================================================= -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+
+      function gtag_report_conversion(url) {
+        var callback = function() {
+          if (typeof url !== 'undefined') { window.location = url; }
+        };
+        gtag('event', 'conversion', {
+          'send_to': 'AW-17499558620/jc4RCNmE9M0bENyluJhB',
+          'transaction_id': '',
+          'event_callback': callback
+        });
+        return false;
+      }
+
+      var _analyticsLoaded = false;
+      function _loadAnalytics() {
+        if (_analyticsLoaded) return;
+        _analyticsLoaded = true;
+
+        // Microsoft Clarity — FIX: moved here from <head> (was render-blocking)
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "uy6rmtbitx");
+
+        // TikTok Pixel
+        !function(w,d,t){
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+          ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+          ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+          for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+          ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};
+          ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";
+          ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};
+          n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;
+          e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+          ttq.load('D4RA7KRC77UDVDQRKC90');ttq.page();
+        }(window,document,'ttq'));
+
+        // Meta Pixel
+        !function(f,b,e,v,n,t,s){
+          if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+          t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s);
+        }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'));
+        fbq('init','1093852805585675');
+        fbq('track','PageView');
+      }
+
+      // FIX: Added 'pointermove' for faster trigger on desktop hover,
+      // kept passive:true on all listeners for scroll performance.
+      ['mousedown','pointermove','scroll','keydown','touchstart','pointerdown'].forEach(function(evt) {
+        window.addEventListener(evt, _loadAnalytics, {once:true, passive:true});
+      });
+      // FIX: Fallback reduced from 5000ms to 3500ms — analytics loads
+      // sooner for users who never interact (bots, slow readers).
+      setTimeout(_loadAnalytics, 3500);
+    </script>
+
+    <noscript>
+      <img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1093852805585675&ev=PageView&noscript=1"/>
+    </noscript>
+
+    <!-- ============================================================
+         PRELOADER CSS - Home page only
+    ============================================================= --><!-- Preload the logo shown inside the preloader so it appears instantly -->
+    <link rel="preload" as="image" href="//zarr.com.pk/cdn/shop/files/Zarr_Web_Logo_400x.png?v=7042980464693878618" fetchpriority="high">
+    <style>
+      .site-preloader{position:fixed;top:0;left:0;width:100%;height:100%;background:#ffffff;z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .4s ease,visibility .4s ease}
+      .site-preloader.preloader-hidden, .preloader-hidden .site-preloader{opacity:0;visibility:hidden;pointer-events:none}
+      .preloader-content{display:flex;flex-direction:column;align-items:center;justify-content:center}
+      .preloader-logo{width:180px;height:auto;object-fit:contain;animation:logoFadeIn .6s ease-out forwards;opacity:0}
+      .preloader-bar-container{width:180px;height:2px;background:rgba(0,0,0,.1);border-radius:2px;margin-top:20px;overflow:hidden}
+      .preloader-bar{width:0;height:100%;background:linear-gradient(90deg,#d4af37,#000);border-radius:2px;animation:barLoad 0.6s ease-out forwards}
+      @keyframes logoFadeIn{0%{opacity:0;transform:translateY(-5px)}100%{opacity:1;transform:translateY(0)}}
+      @keyframes barLoad{0%{width:0}100%{width:100%}}
+      
+      /* CLS FIX: Avoid scrollbar jump when preloader leaves */
+      html { overflow-y: scroll; scroll-behavior: smooth; }
+      body.preloading { overflow: hidden; height: 100vh; }
+      
+      @media(max-width:768px){.preloader-logo,.preloader-bar-container{width:140px}}
+      .header .active-parent-link{text-decoration:none!important;border-bottom:none!important}
+      /* LCP FIX: Ensure the slideshow image is visible even under the preloader's timing
+         Chrome measures LCP differently if the element is covered by a fixed 100vh box. */
+      .zarr-lazy-banner .zarr-banner-img{opacity:1}
+    </style><!-- ============================================================
+         CRITICAL CSS VARIABLE
+    ============================================================= -->
+    <style>:root{--main-font:'DM Sans',sans-serif}</style><link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin><link rel="icon" type="image/png" href="//zarr.com.pk/cdn/shop/files/Zarr_Logo_Horizontal_0047cf49-a251-4e71-92b2-0c5b87d86306.png?crop=center&height=32&v=1756883170&width=32"><title>
+      Zarr
+</title>
+
+    
+      <meta name="description" content="Zarr — Shop the latest collection">
+    
+
+    <!-- Open Graph / Social sharing -->
+    <meta property="og:site_name" content="Zarr">
+    <meta property="og:url" content="https://zarr.com.pk/">
+    <meta property="og:title" content="Zarr">
+    <meta property="og:type" content="website"><meta property="og:image" content="//zarr.com.pk/cdn/shop/files/Zarr_Logo_Horizontal_0047cf49-a251-4e71-92b2-0c5b87d86306.png?v=1756883170&width=600"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Zarr">
+
+    
+
+<meta property="og:site_name" content="Zarr">
+<meta property="og:url" content="https://zarr.com.pk/">
+<meta property="og:title" content="Zarr">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Zarr"><meta property="og:image" content="http://zarr.com.pk/cdn/shop/files/Zarr_Logo_Black_8fe6e5ef-9978-4882-b72e-ec6aacfe00ad.png?v=1764679352">
+  <meta property="og:image:secure_url" content="https://zarr.com.pk/cdn/shop/files/Zarr_Logo_Black_8fe6e5ef-9978-4882-b72e-ec6aacfe00ad.png?v=1764679352">
+  <meta property="og:image:width" content="3771">
+  <meta property="og:image:height" content="3771"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zarr">
+<meta name="twitter:description" content="Zarr">
+
+    <!-- ============================================================
+         CRITICAL CSS INLINE - Above-the-fold skeleton
+    ============================================================= -->
+    <style>
+      /* Force light theme at browser level — prevents dark-mode flash */
+      :root{color-scheme:light}
+      html{background:#fff}
+      *,*::before,*::after{box-sizing:border-box}
+      html{font-size:62.5%;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+      body{margin:0;min-height:100vh;font-size:1.4rem;line-height:1.5;-webkit-font-smoothing:antialiased;background:#fff;color:#111}
+      img,picture,video,canvas,svg{display:block;max-width:100%}
+      img{height:auto}
+      input,button,textarea,select{font:inherit}
+      input[type="search"],input[type="text"],.search-field__text{color:#111!important;-webkit-text-fill-color:#111!important;caret-color:#111!important}
+      input[type="search"]::placeholder,.search-field__text::placeholder{color:rgba(0,0,0,0.4)!important;-webkit-text-fill-color:rgba(0,0,0,0.4)!important}
+      p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word;margin:0}
+      a{color:inherit;text-decoration:none}
+      ul,ol{list-style:none;margin:0;padding:0}
+      .flex--column{display:flex;flex-direction:column}
+      .overlap-header{display:flex;flex-direction:column;min-height:100vh}
+      .overlap-header main{flex:1}
+      body.gradient{background:var(--bg-gradient,#fff)}
+      .body{overflow-x:hidden}
+
+      .zarr-banner-wrap{position:relative;overflow:hidden;width:100%;padding-top:var(--aspect-desk,33.33%);background-color:#f5f5f5;display:block;contain:layout style}
+      .zarr-banner-picture{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+      .zarr-banner-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:opacity .35s ease}
+      .zarr-lazy-banner .zarr-banner-img{opacity:0}
+      .zarr-lazy-banner .zarr-banner-img.zarr-loaded{opacity:1}
+      .zarr-banner-link{display:block;position:absolute;top:0;left:0;width:100%;height:100%;z-index:1}
+      .zarr-banner-mob{display:none}
+      .zarr-banner-desk{display:block}
+      @media(max-width:768px){
+        .zarr-banner-wrap{padding-top:var(--aspect-mob,100%)}
+        .zarr-banner-mob{display:block}
+        .zarr-banner-desk{display:none}
+      }
+      @keyframes zarrShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+      .zarr-lazy-banner:not(.zarr-img-loaded){background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:zarrShimmer 1.5s infinite}
+      .zarr-lazy-banner.zarr-img-loaded{background:transparent;animation:none}
+      .no-js .zarr-banner-img{opacity:1!important}
+    </style>
+
+    <!-- ============================================================
+         ALL CSS - PRELOADED + ASYNC, NON-BLOCKING
+         Preload hints fetch at high priority so CSS is ready by the time
+         the onload fires, eliminating FOUC without blocking rendering.
+    ============================================================= -->
+    <!-- base.css + zarr-components.css load synchronously — they define all layout/image
+         dimensions so images never render as raw text or unstyled links. -->
+    <link href="//zarr.com.pk/cdn/shop/t/56/assets/base.css?v=35778289395775256221778246166" rel="stylesheet" type="text/css" media="all" />
+    <link href="//zarr.com.pk/cdn/shop/t/56/assets/zarr-components.css?v=152140773303770612691778246166" rel="stylesheet" type="text/css" media="all" />
+    <!-- swiper CSS can load async — it only affects carousels, not above-fold layout -->
+    <link rel="preload" href="//zarr.com.pk/cdn/shop/t/56/assets/swiper-bundle.min.css?v=183151804098989261901778246166" as="style">
+    <link rel="stylesheet" href="//zarr.com.pk/cdn/shop/t/56/assets/swiper-bundle.min.css?v=183151804098989261901778246166" media="print" onload="this.media='all';this.onload=null">
+    <noscript><link rel="stylesheet" href="//zarr.com.pk/cdn/shop/t/56/assets/swiper-bundle.min.css?v=183151804098989261901778246166"></noscript>
+
+    
+
+    <!-- ============================================================
+         JS LOADING STRATEGY
+         FIX: Removed redundant preload for global.js and swiper.
+         defer already tells browser to fetch in parallel — adding preload
+         on top can cause double-fetch in some browsers. Kept preload only
+         for swiper since it's used early (above-fold carousels).
+    ============================================================= -->
+    <!-- Preload critical JS — global.js defines all custom elements, must run ASAP -->
+    <link rel="preload" href="//zarr.com.pk/cdn/shop/t/56/assets/global.js?v=137500194353606915491778246166" as="script">
+    <!-- Swiper preload only on pages that actually have carousels/sliders --><link rel="preload" href="//zarr.com.pk/cdn/shop/t/56/assets/swiper-bundle.min.js?v=76204931248172345031778246166" as="script"><script src="//zarr.com.pk/cdn/shop/t/56/assets/swiper-bundle.min.js?v=76204931248172345031778246166" defer></script>
+    <script src="//zarr.com.pk/cdn/shop/t/56/assets/global.js?v=137500194353606915491778246166" defer></script>
+    <!-- masonry only needed for grid layouts — load during idle so it never
+         blocks LCP or TTI. onload callback initializes all cascading-grid elements
+         so they never race with requestIdleCallback timing. -->
+    <script>
+      (function(){
+        var _mUrl='//zarr.com.pk/cdn/shop/t/56/assets/masonry.pkgd.min.js?v=52946867241060388171778246166';
+        function _loadMasonry(){
+          var s=document.createElement('script');s.src=_mUrl;s.defer=true;
+          s.onload=function(){
+            document.querySelectorAll('cascading-grid').forEach(function(el){
+              if(typeof el.createGrid==='function') el.createGrid();
+            });
+          };
+          document.head.appendChild(s);
+        }
+        'requestIdleCallback' in window
+          ? requestIdleCallback(_loadMasonry,{timeout:3000})
+          : setTimeout(_loadMasonry,2000);
+      })();
+    </script>
+    <script src="//zarr.com.pk/cdn/shop/t/56/assets/custom-mobile-nav.js?v=103119703187156159431778246166" defer></script><script src="//zarr.com.pk/cdn/shop/t/56/assets/cart-drawer.js?v=102594952344528117541778246166" defer></script><script>window.performance && window.performance.mark && window.performance.mark('shopify.content_for_header.start');</script><meta name="google-site-verification" content="d_5v9ck1Tyb-vpxY-va8fqpVG_w0lR-W4cmZ2ejf1g0">
+<meta id="shopify-digital-wallet" name="shopify-digital-wallet" content="/93688201518/digital_wallets/dialog">
+<script async="async" src="/checkouts/internal/preloads.js?locale=en-PK"></script>
+<script id="shopify-features" type="application/json">{"accessToken":"0ddaab50a6ad88d1e92c901674e8a887","betas":["rich-media-storefront-analytics"],"domain":"zarr.com.pk","predictiveSearch":true,"shopId":93688201518,"locale":"en"}</script>
+<script>var Shopify = Shopify || {};
+Shopify.shop = "d0vg0m-dv.myshopify.com";
+Shopify.locale = "en";
+Shopify.currency = {"active":"PKR","rate":"1.0"};
+Shopify.country = "PK";
+Shopify.theme = {"name":"ZARR","id":186584301870,"schema_name":"Volume","schema_version":"3.0.0","theme_store_id":null,"role":"main"};
+Shopify.theme.handle = "null";
+Shopify.theme.style = {"id":null,"handle":null};
+Shopify.cdnHost = "zarr.com.pk/cdn";
+Shopify.routes = Shopify.routes || {};
+Shopify.routes.root = "/";
+Shopify.shopJsCdnBaseUrl = "https://cdn.shopify.com/shopifycloud/shop-js";
+Shopify.SignInWithShop = Shopify.SignInWithShop || {};
+Shopify.SignInWithShop.User = Shopify.SignInWithShop.User || {};
+Shopify.SignInWithShop.User.recognized = false;</script>
+<script type="module">!function(o){(o.Shopify=o.Shopify||{}).modules=!0}(window);</script>
+<script>!function(o){function n(){var o=[];function n(){o.push(Array.prototype.slice.apply(arguments))}return n.q=o,n}var t=o.Shopify=o.Shopify||{};t.loadFeatures=n(),t.autoloadFeatures=n()}(window);</script>
+<script>
+  window.Shopify = window.Shopify || {};
+  window.Shopify.SignInWithShop = window.Shopify.SignInWithShop || {};
+  window.Shopify.SignInWithShop.eligible = true;
+</script>
+<script id="shop-js-analytics" type="application/json">{"pageType":"index"}</script>
+<script defer="defer" async type="module" src="//zarr.com.pk/cdn/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js"></script>
+<script type="module">
+  await import("//zarr.com.pk/cdn/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js");
+
+  window.Shopify.SignInWithShop?.initShopCartSync?.({"fedCMEnabled":true,"windoidEnabled":true});
+
+</script>
+<script>
+  window.Shopify = window.Shopify || {};
+  if (!window.Shopify.featureAssets) window.Shopify.featureAssets = {};
+  window.Shopify.featureAssets['shop-js'] = {"shop-toast-manager":["modules/v2/loader.shop-toast-manager.en.esm.js"],"shop-cash-offers":["modules/v2/loader.shop-cash-offers.en.esm.js"],"init-shop-user-recognition":["modules/v2/loader.init-shop-user-recognition.en.esm.js"],"init-windoid":["modules/v2/loader.init-windoid.en.esm.js"],"init-shop-email-lookup-coordinator":["modules/v2/loader.init-shop-email-lookup-coordinator.en.esm.js"],"init-fed-cm":["modules/v2/loader.init-fed-cm.en.esm.js"],"avatar":["modules/v2/loader.avatar.en.esm.js"],"shop-button":["modules/v2/loader.shop-button.en.esm.js"],"init-shop-cart-sync":["modules/v2/loader.init-shop-cart-sync.en.esm.js"],"checkout-modal":["modules/v2/loader.checkout-modal.en.esm.js"],"shop-login-button":["modules/v2/loader.shop-login-button.en.esm.js"],"init-customer-accounts-sign-up":["modules/v2/loader.init-customer-accounts-sign-up.en.esm.js"],"init-customer-accounts":["modules/v2/loader.init-customer-accounts.en.esm.js"],"init-shop-for-new-customer-accounts":["modules/v2/loader.init-shop-for-new-customer-accounts.en.esm.js"],"shop-cart-sync":["modules/v2/loader.shop-cart-sync.en.esm.js"],"shop-user-recognition":["modules/v2/loader.shop-user-recognition.en.esm.js"],"shop-login":["modules/v2/loader.shop-login.en.esm.js"],"pay-button":["modules/v2/loader.pay-button.en.esm.js"],"shop-follow-button":["modules/v2/loader.shop-follow-button.en.esm.js"],"lead-capture":["modules/v2/loader.lead-capture.en.esm.js"],"payment-terms":["modules/v2/loader.payment-terms.en.esm.js"]};
+</script>
+<script id="__st">var __st={"a":93688201518,"offset":18000,"reqid":"1daa5cbe-58e4-4fc0-af03-37c08c138f7e-1779034134","pageurl":"zarr.com.pk\/?utm_source=MetaAds\u0026utm_medium=Jazz+Cash\u0026utm_campaign=ZARR_Mar+2026+-+Zarr+Discount+Conversion_CO_Zarr_SO_J-7-3-26_ZarrDiscountconversionMarch2026\u0026utm_content=JC+30%25+Static\u0026campaign_id=120239595065020766\u0026ad_id=120242515931430766\u0026utm_id=120239595065020766\u0026utm_term=120242515931420766","u":"132798374f29","p":"home"};</script>
+<script>window.ShopifyPaypalV4VisibilityTracking = true;</script>
+<script id="captcha-bootstrap">!function(){'use strict';const t='contact',e='account',n='new_comment',o=[[t,t],['blogs',n],['comments',n],[t,'customer']],c=[[e,'customer_login'],[e,'guest_login'],[e,'recover_customer_password'],[e,'create_customer']],r=t=>t.map((([t,e])=>`form[action*='/${t}']:not([data-nocaptcha='true']) input[name='form_type'][value='${e}']`)).join(','),a=t=>()=>t?[...document.querySelectorAll(t)].map((t=>t.form)):[];function s(){const t=[...o],e=r(t);return a(e)}const i='password',u='form_key',d=['recaptcha-v3-token','g-recaptcha-response','h-captcha-response',i],f=()=>{try{return window.sessionStorage}catch{return}},m='__shopify_v',_=t=>t.elements[u];function p(t,e,n=!1){try{const o=window.sessionStorage,c=JSON.parse(o.getItem(e)),{data:r}=function(t){const{data:e,action:n}=t;return t[m]||n?{data:e,action:n}:{data:t,action:n}}(c);for(const[e,n]of Object.entries(r))t.elements[e]&&(t.elements[e].value=n);n&&o.removeItem(e)}catch(o){console.error('form repopulation failed',{error:o})}}const l='form_type',E='cptcha';function T(t){t.dataset[E]=!0}const w=window,h=w.document,L='Shopify',v='ce_forms',y='captcha';let A=!1;((t,e)=>{const n=(g='f06e6c50-85a8-45c8-87d0-21a2b65856fe',I='https://cdn.shopify.com/shopifycloud/storefront-forms-hcaptcha/ce_storefront_forms_captcha_hcaptcha.v1.5.2.iife.js',D={infoText:'Protected by hCaptcha',privacyText:'Privacy',termsText:'Terms'},(t,e,n)=>{const o=w[L][v],c=o.bindForm;if(c)return c(t,g,e,D).then(n);var r;o.q.push([[t,g,e,D],n]),r=I,A||(h.body.append(Object.assign(h.createElement('script'),{id:'captcha-provider',async:!0,src:r})),A=!0)});var g,I,D;w[L]=w[L]||{},w[L][v]=w[L][v]||{},w[L][v].q=[],w[L][y]=w[L][y]||{},w[L][y].protect=function(t,e){n(t,void 0,e),T(t)},Object.freeze(w[L][y]),function(t,e,n,w,h,L){const[v,y,A,g]=function(t,e,n){const i=e?o:[],u=t?c:[],d=[...i,...u],f=r(d),m=r(i),_=r(d.filter((([t,e])=>n.includes(e))));return[a(f),a(m),a(_),s()]}(w,h,L),I=t=>{const e=t.target;return e instanceof HTMLFormElement?e:e&&e.form},D=t=>v().includes(t);t.addEventListener('submit',(t=>{const e=I(t);if(!e)return;const n=D(e)&&!e.dataset.hcaptchaBound&&!e.dataset.recaptchaBound,o=_(e),c=g().includes(e)&&(!o||!o.value);(n||c)&&t.preventDefault(),c&&!n&&(function(t){try{if(!f())return;!function(t){const e=f();if(!e)return;const n=_(t);if(!n)return;const o=n.value;o&&e.removeItem(o)}(t);const e=Array.from(Array(32),(()=>Math.random().toString(36)[2])).join('');!function(t,e){_(t)||t.append(Object.assign(document.createElement('input'),{type:'hidden',name:u})),t.elements[u].value=e}(t,e),function(t,e){const n=f();if(!n)return;const o=[...t.querySelectorAll(`input[type='${i}']`)].map((({name:t})=>t)),c=[...d,...o],r={};for(const[a,s]of new FormData(t).entries())c.includes(a)||(r[a]=s);n.setItem(e,JSON.stringify({[m]:1,action:t.action,data:r}))}(t,e)}catch(e){console.error('failed to persist form',e)}}(e),e.submit())}));const S=(t,e)=>{t&&!t.dataset[E]&&(n(t,e.some((e=>e===t))),T(t))};for(const o of['focusin','change'])t.addEventListener(o,(t=>{const e=I(t);D(e)&&S(e,y())}));const B=e.get('form_key'),M=e.get(l),P=B&&M;t.addEventListener('DOMContentLoaded',(()=>{const t=y();if(P)for(const e of t)e.elements[l].value===M&&p(e,B);[...new Set([...A(),...v().filter((t=>'true'===t.dataset.shopifyCaptcha))])].forEach((e=>S(e,t)))}))}(h,new URLSearchParams(w.location.search),n,t,e,['guest_login'])})(!0,!0)}();</script>
+<script integrity="sha256-JjoPp5ZfB1sSAs5SQaol1x1GgvveM+BgmRzyDexInEQ=" data-source-attribution="shopify.loadfeatures" defer="defer" src="//zarr.com.pk/cdn/shopifycloud/storefront/assets/storefront/load_feature-1bd60354.js" crossorigin="anonymous"></script>
+<script data-source-attribution="shopify.dynamic_checkout.dynamic.init">var Shopify=Shopify||{};Shopify.PaymentButton=Shopify.PaymentButton||{isStorefrontPortableWallets:!0,init:function(){window.Shopify.PaymentButton.init=function(){};var t=document.createElement("script");t.src="https://zarr.com.pk/cdn/shopifycloud/portable-wallets/latest/portable-wallets.en.js",t.type="module",document.head.appendChild(t)}};
+</script>
+<script data-source-attribution="shopify.dynamic_checkout.buyer_consent">
+  function portableWalletsHideBuyerConsent(e){var t=document.getElementById("shopify-buyer-consent"),n=document.getElementById("shopify-subscription-policy-button");t&&n&&(t.classList.add("hidden"),t.setAttribute("aria-hidden","true"),n.removeEventListener("click",e))}function portableWalletsShowBuyerConsent(e){var t=document.getElementById("shopify-buyer-consent"),n=document.getElementById("shopify-subscription-policy-button");t&&n&&(t.classList.remove("hidden"),t.removeAttribute("aria-hidden"),n.addEventListener("click",e))}window.Shopify?.PaymentButton&&(window.Shopify.PaymentButton.hideBuyerConsent=portableWalletsHideBuyerConsent,window.Shopify.PaymentButton.showBuyerConsent=portableWalletsShowBuyerConsent);
+</script>
+<script data-source-attribution="shopify.dynamic_checkout.cart.bootstrap">document.addEventListener("DOMContentLoaded",(function(){function t(){return document.querySelector("shopify-accelerated-checkout-cart, shopify-accelerated-checkout")}if(t())Shopify.PaymentButton.init();else{new MutationObserver((function(e,n){t()&&(Shopify.PaymentButton.init(),n.disconnect())})).observe(document.body,{childList:!0,subtree:!0})}}));
+</script>
+<script id="sections-script" data-sections="header-women" defer="defer" src="//zarr.com.pk/cdn/shop/t/56/compiled_assets/scripts.js?v=171547804894901776641778246166"></script>
+<script>window.performance && window.performance.mark && window.performance.mark('shopify.content_for_header.end');</script>
+
+    <!-- ============================================================
+         THEME CSS VARIABLES
+    ============================================================= -->
+<style data-shopify>
+      @font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_n7.56758dcf284489feb014a026f3727f2f20a54626.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_n7.f34f55d9b3d3205d2cd6f64955ff4b36f0cfd8da.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_i4.846ad1e22474f856bd6b81ba4585a60799a9f5d2.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_i4.56b43284e8b52fc64c1fd271f289a39e8477e9ec.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Poppins;
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_i7.42fd71da11e9d101e1e6c7932199f925f9eea42d.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_i7.ec8499dbd7616004e21155106d13837fff4cf556.woff") format("woff");
+}
+
+      @font-face {
+  font-family: Poppins;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2") format("woff2"),
+       url("//zarr.com.pk/cdn/fonts/poppins/poppins_n4.214741a72ff2596839fc9760ee7a770386cf16ca.woff") format("woff");
+}
+
+
+      
+        :root,
+        .color-background-1 {
+          --layout-bg-color: 255,255,255;
+          --bg-gradient: #ffffff;
+          --overlay-background: #ffffff;
+          --layout-text-color: 0,0,0;
+          --layout-link-color: 187,153,53;
+          --layout-highlighted-background: 187,153,53;
+          --layout-accent-color: 187,153,53;
+          --popover-bg-color: 255,255,255;
+          --popover-text-color: 0,0,0;
+          --shadow-color: 0,0,0;
+          --button-bg-color: 187,153,53;
+          --button-label-color: 255,255,255;
+          --button-hover-color: 0,0,0;
+          --lines-color: 215,215,215;
+          --rating-color: 0,0,0;
+          --sale-color: 151,20,0;
+          --error-color: 255,0,14;
+          --success-color: 0,134,105;
+          --in-stock-color: 187,153,53;
+          --low-inventory-color: 182,90,0;
+          --out-of-stock-color: 221,44,44;
+          --pickup-available-text: 91,166,20;
+          --pickup-available-icon: 91,166,20;
+          --pickup-out-of-stock-text: 124,124,124;
+          --pickup-out-of-stock-icon: 124,124,124;
+        }
+      
+        
+        .color-background-2 {
+          --layout-bg-color: 0,0,0;
+          --bg-gradient: #000000;
+          --overlay-background: linear-gradient(40deg, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0) 85%);
+          --layout-text-color: 255,255,255;
+          --layout-link-color: 182,182,182;
+          --layout-highlighted-background: 255,255,0;
+          --layout-accent-color: 231,245,52;
+          --popover-bg-color: 255,255,255;
+          --popover-text-color: 0,0,0;
+          --shadow-color: 0,0,0;
+          --button-bg-color: 255,255,255;
+          --button-label-color: 0,0,0;
+          --button-hover-color: 233,233,233;
+          --lines-color: 179,179,179;
+          --rating-color: 255,251,0;
+          --sale-color: 151,20,0;
+          --error-color: 255,0,14;
+          --success-color: 8,139,111;
+          --in-stock-color: 8,139,111;
+          --low-inventory-color: 141,68,0;
+          --out-of-stock-color: 218,30,40;
+          --pickup-available-text: 91,166,20;
+          --pickup-available-icon: 91,166,20;
+          --pickup-out-of-stock-text: 124,124,124;
+          --pickup-out-of-stock-icon: 124,124,124;
+        }
+      
+        
+        .color-background-3 {
+          --layout-bg-color: 242,242,242;
+          --bg-gradient: #f2f2f2;
+          --overlay-background: #000000;
+          --layout-text-color: 0,0,0;
+          --layout-link-color: 221,29,29;
+          --layout-highlighted-background: 255,255,0;
+          --layout-accent-color: 54,113,71;
+          --popover-bg-color: 255,255,255;
+          --popover-text-color: 0,0,0;

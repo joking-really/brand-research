@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdom Therapeutics - AI Automation ROI Calculator</title>
+<style>
+:root{--bg:#0A0A0F;--surface:#12121A;--text:#C0C0C8;--heading:#FFF;--cyan:#00D4FF;--orange:#F97316;--amber:#FBBF24;--success:#10B981}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:20px}
+.container{max-width:900px;margin:0 auto}
+h1{color:var(--heading);text-align:center;margin-bottom:10px}
+.subtitle{text-align:center;color:var(--text);margin-bottom:40px}
+.card{background:var(--surface);border-radius:16px;padding:24px;margin-bottom:20px;border:1px solid rgba(255,255,255,.1)}
+.card h2{color:var(--heading);margin-bottom:16px;font-size:1.2rem}
+.input-group{margin-bottom:16px}
+.input-group label{display:block;margin-bottom:6px;font-size:.9rem}
+.input-group input{width:100%;padding:12px;background:#1A1A25;border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--heading);font-size:1rem}
+.input-group input:focus{outline:none;border-color:var(--cyan)}
+.result-box{background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(249,115,22,.1));border-radius:12px;padding:20px;margin-top:16px;border-left:4px solid var(--cyan)}
+.result-box h3{color:var(--heading);margin-bottom:8px}
+.result-amount{font-size:2rem;font-weight:700;color:var(--success);margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.total-box{background:linear-gradient(135deg,var(--orange),var(--amber));color:#fff;padding:30px;border-radius:16px;text-align:center;margin-top:20px}
+.total-box h2{color:#fff;margin-bottom:10px}
+.total-amount{font-size:3rem;font-weight:800;color:#fff}
+.btn{background:var(--orange);color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:1rem;cursor:pointer;width:100%;margin-top:20px;font-weight:600}
+.btn:hover{background:var(--amber)}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Wisdom Therapeutics AI Automation ROI Calculator</h1>
+<p class="subtitle">Healthcare automation revenue impact estimator</p>
+
+<div class="card">
+<h2>Business Inputs</h2>
+<div class="grid">
+<div class="input-group">
+<label>Monthly Orders</label>
+<input type="number" id="monthlyOrders" value="200" onchange="calculate()">
+</div>
+<div class="input-group">
+<label>Average Order Value (PKR)</label>
+<input type="number" id="aov" value="2500" onchange="calculate()">
+</div>
+<div class="input-group">
+<label>Support Calls/Day</label>
+<input type="number" id="supportCalls" value="40" onchange="calculate()">
+</div>
+<div class="input-group">
+<label>Chronic Medication Customers (%)</label>
+<input type="number" id="chronicRate" value="60" onchange="calculate()">
+</div>
+<div class="input-group">
+<label>Customer Retention Rate (%)</label>
+<input type="number" id="retention" value="45" onchange="calculate()">
+</div>
+<div class="input-group">
+<label>Staff Cost/Month (PKR)</label>
+<input type="number" id="staffCost" value="120000" onchange="calculate()">
+</div>
+</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>AI Product Chatbot</h2>
+<div class="result-box">
+<h3>Support Cost Savings</h3>
+<div class="result-amount" id="supportSavings">PKR 0</div>
+</div>
+<div class="result-box">
+<h3>After-Hours Sales Capture</h3>
+<div class="result-amount" id="afterHours">PKR 0</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Refill Reminders</h2>
+<div class="result-box">
+<h3>Retention Improvement Value</h3>
+<div class="result-amount" id="retentionValue">PKR 0</div>
+</div>
+<div class="result-box">
+<h3>Auto-Refill Revenue</h3>
+<div class="result-amount" id="autoRefill">PKR 0</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>AI Content & Reviews</h2>
+<div class="grid">
+<div class="result-box">
+<h3>SEO Traffic Value</h3>
+<div class="result-amount" id="seoValue">PKR 0</div>
+</div>
+<div class="result-box">
+<h3>Review-Driven Sales</h3>
+<div class="result-amount" id="reviewSales">PKR 0</div>
+</div>
+</div>
+</div>
+
+<div class="total-box">
+<h2>Total Monthly Revenue Impact</h2>
+<div class="total-amount" id="totalImpact">PKR 0</div>
+<p style="margin-top:10px">AI Automation Cost: <strong>PKR 82,500 ($300)</strong></p>
+<p>Net Monthly Benefit: <strong id="netBenefit">PKR 0</strong></p>
+<p>ROI: <strong id="roi">0%</strong></p>
+</div>
+
+<button class="btn" onclick="calculate()">Recalculate ROI</button>
+</div>
+
+<script>
+function formatMoney(amount) {
+return 'PKR ' + Math.round(amount).toLocaleString('en-PK');
+}
+
+function calculate() {
+const monthlyOrders = parseFloat(document.getElementById('monthlyOrders').value) || 0;
+const aov = parseFloat(document.getElementById('aov').value) || 0;
+const supportCalls = parseFloat(document.getElementById('supportCalls').value) || 0;
+const chronicRate = parseFloat(document.getElementById('chronicRate').value) || 0;
+const retention = parseFloat(document.getElementById('retention').value) || 0;
+const staffCost = parseFloat(document.getElementById('staffCost').value) || 0;
+
+const monthlyRevenue = monthlyOrders * aov;
+const supportSavings = (supportCalls * 0.6 * 30) * (staffCost / 30 / 8); // 60% automated
+const afterHours = monthlyRevenue * 0.15; // 15% more sales from 24/7 availability
+
+const chronicCustomers = monthlyOrders * (chronicRate / 100);
+const retentionValue = chronicCustomers * aov * 0.25; // 25% better retention
+const autoRefill = chronicCustomers * 0.3 * aov; // 30% opt for auto-refill
+
+const seoValue = monthlyRevenue * 0.1; // 10% from improved SEO
+const reviewSales = monthlyRevenue * 0.08; // 8% from social proof
+
+const totalImpact = supportSavings + afterHours + retentionValue + autoRefill + seoValue + reviewSales;
+const aiCost = 82500;
+const netBenefit = totalImpact - aiCost;
+const roi = ((netBenefit / aiCost) * 100).toFixed(0);
+
+document.getElementById('supportSavings').textContent = formatMoney(supportSavings);
+document.getElementById('afterHours').textContent = formatMoney(afterHours);
+document.getElementById('retentionValue').textContent = formatMoney(retentionValue);
+document.getElementById('autoRefill').textContent = formatMoney(autoRefill);
+document.getElementById('seoValue').textContent = formatMoney(seoValue);
+document.getElementById('reviewSales').textContent = formatMoney(reviewSales);
+document.getElementById('totalImpact').textContent = formatMoney(totalImpact);
+document.getElementById('netBenefit').textContent = formatMoney(netBenefit);
+document.getElementById('roi').textContent = roi + '%';
+}
+
+calculate();
+</script>
+</body>
+</html>
